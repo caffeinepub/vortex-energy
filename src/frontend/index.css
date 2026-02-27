@@ -1,0 +1,454 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* VORTEX Brand Tokens — OKLCH raw L C H values */
+    --background: 0.07 0.008 264;
+    --background-alt: 0.09 0.01 264;
+    --foreground: 0.98 0 0;
+    --card: 0.11 0.012 264;
+    --card-foreground: 0.98 0 0;
+    --popover: 0.11 0.012 264;
+    --popover-foreground: 0.98 0 0;
+
+    /* Electric Blue — #00BFFF */
+    --primary: 0.72 0.18 220;
+    --primary-foreground: 0.06 0 0;
+
+    /* Vivid Red — #FF2020 */
+    --secondary: 0.62 0.24 25;
+    --secondary-foreground: 0.98 0 0;
+
+    --muted: 0.14 0.01 264;
+    --muted-foreground: 0.65 0.03 220;
+    --accent: 0.72 0.18 220;
+    --accent-foreground: 0.06 0 0;
+    --destructive: 0.62 0.24 25;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.22 0.015 264;
+    --input: 0.18 0.012 264;
+    --ring: 0.72 0.18 220;
+
+    /* Chart colors */
+    --chart-1: 0.72 0.18 220;
+    --chart-2: 0.62 0.24 25;
+    --chart-3: 0.65 0.22 140;
+    --chart-4: 0.75 0.18 85;
+    --chart-5: 0.60 0.20 290;
+
+    /* Sidebar */
+    --sidebar: 0.09 0.01 264;
+    --sidebar-foreground: 0.98 0 0;
+    --sidebar-primary: 0.72 0.18 220;
+    --sidebar-primary-foreground: 0.06 0 0;
+    --sidebar-accent: 0.14 0.01 264;
+    --sidebar-accent-foreground: 0.98 0 0;
+    --sidebar-border: 0.22 0.015 264;
+    --sidebar-ring: 0.72 0.18 220;
+
+    /* VORTEX custom tokens */
+    --vortex-blue: #00BFFF;
+    --vortex-red: #FF2020;
+    --vortex-dark: #0A0A0F;
+    --vortex-dark-alt: #0D0D15;
+    --vortex-muted-text: #B0B8C8;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: #0A0A0F;
+    color: #F0F4FF;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Bebas Neue', cursive;
+  }
+
+  .neon-blue {
+    color: #00BFFF;
+    text-shadow: 0 0 20px rgba(0, 191, 255, 0.7), 0 0 40px rgba(0, 191, 255, 0.3);
+  }
+
+  .neon-red {
+    color: #FF2020;
+    text-shadow: 0 0 20px rgba(255, 32, 32, 0.7), 0 0 40px rgba(255, 32, 32, 0.3);
+  }
+
+  /* ── FIX 2: Gradient-border card wrapper ── */
+  .card-gradient-border {
+    position: relative;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.0);
+    /* The gradient border is painted via a pseudo-element */
+  }
+
+  .card-gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    padding: 1px;
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.04) 40%,
+      rgba(0, 191, 255, 0.08) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    transition: all 0.4s ease;
+  }
+
+  .card-gradient-border:hover::before {
+    background: linear-gradient(
+      145deg,
+      rgba(0, 191, 255, 0.35) 0%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(0, 191, 255, 0.15) 100%
+    );
+  }
+
+  /* Flavor card gradient border — uses flavor color via CSS var */
+  .card-flavor-border {
+    position: relative;
+    border-radius: 14px;
+  }
+
+  .card-flavor-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    padding: 1px;
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.10) 0%,
+      rgba(255, 255, 255, 0.03) 50%,
+      rgba(0, 191, 255, 0.06) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    transition: all 0.5s ease;
+  }
+
+  .card-flavor-border.hovered::before {
+    background: linear-gradient(
+      145deg,
+      var(--flavor-color-a, rgba(0, 191, 255, 0.4)) 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      var(--flavor-color-b, rgba(0, 191, 255, 0.1)) 100%
+    );
+  }
+
+  /* ── Base ambient shadow on cards at rest ── */
+  .card-ambient {
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.04) inset,
+      0 4px 24px rgba(0, 0, 0, 0.35),
+      0 0 0 1px rgba(255, 255, 255, 0.0);
+    transition: box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1), transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .card-ambient:hover {
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+      0 30px 60px rgba(0, 0, 0, 0.5),
+      0 0 40px rgba(0, 191, 255, 0.08);
+  }
+
+  /* ── Buttons ── */
+  .btn-glow-blue {
+    background: #00BFFF;
+    color: #0A0A0F;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    /* FIX 2: persistent ambient glow at rest, stronger on hover */
+    box-shadow:
+      0 0 12px rgba(0, 191, 255, 0.35),
+      0 0 30px rgba(0, 191, 255, 0.12),
+      0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .btn-glow-blue:hover {
+    background: #1ACFFF;
+    box-shadow:
+      0 0 24px rgba(0, 191, 255, 0.7),
+      0 0 60px rgba(0, 191, 255, 0.3),
+      0 4px 16px rgba(0, 0, 0, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .btn-glow-blue:active {
+    transform: translateY(0px);
+    box-shadow:
+      0 0 16px rgba(0, 191, 255, 0.5),
+      0 0 32px rgba(0, 191, 255, 0.2);
+  }
+
+  .btn-outline-white {
+    background: rgba(255, 255, 255, 0.04);
+    color: #F0F4FF;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    backdrop-filter: blur(4px);
+    transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .btn-outline-white:hover {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline-white:active {
+    transform: translateY(0);
+  }
+
+  /* ── Glass card (used for contact/sustainability/about) ── */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.035);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+    transition: all 0.35s ease;
+  }
+
+  .glass-card:hover {
+    background: rgba(255, 255, 255, 0.055);
+    border-color: rgba(0, 191, 255, 0.25);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 30px rgba(0, 191, 255, 0.08), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+    transform: translateY(-4px);
+  }
+
+  /* ── Section divider glow ── */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 191, 255, 0.25) 30%,
+      rgba(0, 191, 255, 0.5) 50%,
+      rgba(0, 191, 255, 0.25) 70%,
+      transparent 100%
+    );
+    box-shadow: 0 0 12px rgba(0, 191, 255, 0.3), 0 0 30px rgba(0, 191, 255, 0.1);
+  }
+
+  .section-divider-red {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 32, 32, 0.25) 30%,
+      rgba(255, 32, 32, 0.5) 50%,
+      rgba(255, 32, 32, 0.25) 70%,
+      transparent 100%
+    );
+    box-shadow: 0 0 12px rgba(255, 32, 32, 0.3), 0 0 30px rgba(255, 32, 32, 0.1);
+  }
+
+  /* ── Section ambient atmosphere ── */
+  .section-atmosphere-blue {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 60% 40% at 50% 0%,
+      rgba(0, 191, 255, 0.055) 0%,
+      transparent 70%
+    );
+  }
+
+  .section-atmosphere-red {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 60% 40% at 50% 0%,
+      rgba(255, 32, 32, 0.05) 0%,
+      transparent 70%
+    );
+  }
+
+  .section-atmosphere-bottom-blue {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 60% 40% at 50% 100%,
+      rgba(0, 191, 255, 0.05) 0%,
+      transparent 70%
+    );
+  }
+
+  /* ── Stat number treatment ── */
+  .stat-number {
+    font-family: 'Bebas Neue', cursive;
+    color: #00BFFF;
+    letter-spacing: 0.03em;
+    text-shadow:
+      0 0 20px rgba(0, 191, 255, 0.6),
+      0 0 40px rgba(0, 191, 255, 0.3),
+      0 0 80px rgba(0, 191, 255, 0.1);
+  }
+}
+
+@layer utilities {
+  /* ── Animation keyframes ── */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(-4deg); }
+    50% { transform: translateY(-22px) rotate(4deg); }
+  }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-14px) rotate(2deg); }
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(0, 191, 255, 0.4); }
+    50% { box-shadow: 0 0 40px rgba(0, 191, 255, 0.8), 0 0 80px rgba(0, 191, 255, 0.3); }
+  }
+
+  /* FIX 1: Hero slide-up with fill-mode so opacity sticks */
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scroll-bounce {
+    0%, 100% { transform: translateY(0); opacity: 0.8; }
+    50% { transform: translateY(10px); opacity: 0.3; }
+  }
+
+  @keyframes lightning-flicker {
+    0%, 90%, 100% { opacity: 1; }
+    92% { opacity: 0.2; }
+    94% { opacity: 1; }
+    96% { opacity: 0.3; }
+  }
+
+  @keyframes hero-particle-drift {
+    0% { opacity: 0; transform: translateY(20px) scale(0.8); }
+    20% { opacity: 1; }
+    80% { opacity: 0.6; }
+    100% { opacity: 0; transform: translateY(-40px) scale(1.2); }
+  }
+
+  @keyframes border-shimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ── Animation utilities ── */
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .animate-float-slow {
+    animation: float-slow 6s ease-in-out infinite;
+  }
+
+  .animate-glow-pulse {
+    animation: glow-pulse 2.5s ease-in-out infinite;
+  }
+
+  .animate-slide-up {
+    opacity: 0;
+    animation: slide-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-scroll-bounce {
+    animation: scroll-bounce 2s ease-in-out infinite;
+  }
+
+  .animate-lightning-flicker {
+    animation: lightning-flicker 3s ease-in-out infinite;
+  }
+
+  /* ── Hero eyebrow label ── */
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 100px;
+    background: rgba(0, 191, 255, 0.08);
+    border: 1px solid rgba(0, 191, 255, 0.2);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #00BFFF;
+    backdrop-filter: blur(8px);
+  }
+
+  /* ── Gradient text utility ── */
+  .text-gradient-blue {
+    background: linear-gradient(135deg, #00BFFF 0%, #7ED8FF 60%, #00BFFF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% auto;
+    animation: border-shimmer 4s ease infinite;
+  }
+
+  /* ── Section heading scale ── */
+  .heading-xl {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── Noise grain overlay (subtle texture) ── */
+  .grain-overlay {
+    position: relative;
+  }
+  .grain-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 128px 128px;
+  }
+}
